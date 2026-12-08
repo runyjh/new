@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>신규 기사 안내</title>
 <meta name="claude:search" content="택배 신규 기사님이 첫 출근 전에 순서대로 따라 하는 휴대폰용 안내 페이지입니다. 기사앱 가입, 업무 앱 설치, 비밀번호 변경, 팀즈 설치, 전자세금계산서 발행, 택배용 영업 번호판 발급 절차를 6단계 체크리스트로 보여 줍니다. 노란 번호판을 닮은 굵은 노랑과 검정 디자인이며, 완료한 단계는 체크해 둘 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +14,8 @@
    PICTURE: 번호판 모양 진행 표시판(완료 수 / 6)과 단계 목록 자체.
    COLOUR and TYPE: 번호판 노랑 #f6c400, 먹색 #141414, 흰 바탕. Gothic A1.
    LAYOUT: 한 열, 단계 카드가 위에서 아래로. 폰 우선, 최대 720px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#555,#b5b5b5);--y:#f6c400;--yk:#141414;--card:light-dark(#fafafa,#1c1c1c);--line:light-dark(#e3e3e3,#2e2e2e);--ok:light-dark(#0a7a3d,#4cc985)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#ffffff;--ink:#141414;--mut:#555;--y:#f6c400;--yk:#141414;--card:#fafafa;--line:#e3e3e3;--ok:#0a7a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .top{background:var(--y);color:var(--yk);padding:28px max(5vw,16px) 30px}
@@ -40,16 +41,13 @@ main{padding:20px max(5vw,16px) 40px}
 .body li{margin:4px 0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:10px;background:var(--yk);color:#fff;text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:inherit}
-:root[data-theme=dark] .btn,.btn{}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--y);color:var(--yk)}}
-:root[data-theme=dark] .btn{background:var(--y);color:var(--yk)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .chk{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:46px;font-weight:600;cursor:pointer}
 .chk input{width:24px;height:24px;accent-color:var(--ok)}
 .pw{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--y);color:var(--yk);border-radius:10px;padding:12px 14px;margin:10px 0}
 .pw code{font-size:24px;font-weight:800;font-family:inherit;letter-spacing:.02em}
 .note{font-size:15px;color:var(--mut);border-left:3px solid var(--y);padding-left:10px;margin:10px 0}
-.warn{font-size:15px;background:light-dark(#fff8d6,#2a2510);border-radius:8px;padding:10px 12px;margin:10px 0}
+.warn{font-size:15px;background:#fff8d6;border-radius:8px;padding:10px 12px;margin:10px 0}
 .flow{margin:8px 0 12px;padding:0;list-style:none;counter-reset:f}
 .flow li{position:relative;padding:8px 0 8px 34px;border-left:2px dashed var(--line);margin-left:12px}
 .flow li::before{counter-increment:f;content:counter(f);position:absolute;left:-13px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;display:grid;place-items:center}
